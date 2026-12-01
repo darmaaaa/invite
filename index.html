@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Шинэ жилийн урилга</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main>
+  <p class="old">2026</p>
+  <div class="year" aria-label="2027"><span>2</span><span>0</span><span>2</span><span>7</span></div>
+  <h1>Шинэ жилээ найзуудтайгаа хамт угтъя</h1>
+  <p class="lead">Хамгийн ойрын хүмүүстэйгээ инээж, хоол хүнс, хөгжмөөр өнгөрсөн жилээ үдэж, шинэ жилдээ орно.</p>
+
+  <section class="clock" aria-label="Үлдсэн хугацаа">
+    <p>Үдэшлэг эхлэхэд үлдсэн хугацаа</p>
+    <div>
+      <span><b id="d">0</b><small>өдөр</small></span>
+      <span><b id="h">0</b><small>цаг</small></span>
+      <span><b id="m">0</b><small>мин</small></span>
+      <span><b id="s">0</b><small>сек</small></span>
+    </div>
+  </section>
+
+  <section class="ticket">
+    <dl class="top">
+      <div><dt>Огноо</dt><dd>12.12</dd></div>
+      <div><dt>Цаг</dt><dd>10:00</dd></div>
+      <div class="wide"><dt>Байршил</dt><dd id="loc">Гачуурт зуслан</dd></div>
+    </dl>
+    <div class="perf"></div>
+    <div class="rsvp">
+      <h2>Та ирэх үү?</h2>
+      <p>Нэрээ бичээд сонголтоо дарна уу. Таны хариу зохион байгуулагчид email-р очно.</p>
+      <input id="name" type="text" placeholder="Таны нэр" autocomplete="name" maxlength="40" aria-label="Таны нэр">
+      <div class="btns">
+        <button class="yes" id="yes">Ирнэ</button>
+        <button class="no" id="no">Ирж чадахгүй</button>
+      </div>
+      <div class="msg" id="msg" role="status"></div>
+    </div>
+  </section>
+
+  <div class="snowman" id="snowman" aria-hidden="true">
+    <svg viewBox="0 -14 100 144" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="sg" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#f1f5ff"/><stop offset="1" stop-color="#cdd9f7"/></radialGradient>
+      </defs>
+      <ellipse cx="50" cy="125" rx="38" ry="4.5" fill="rgba(5,8,70,.28)"/>
+      <g fill="none" stroke="#7a4e32" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M31 57 Q18 53 11 41 M11 41 L6 39 M11 41 L12 34"/>
+        <path d="M69 57 Q82 53 89 43 M89 43 L94 41 M89 43 L88 36"/>
+      </g>
+      <circle cx="50" cy="96" r="28" fill="url(#sg)"/>
+      <circle cx="50" cy="58" r="21" fill="url(#sg)"/>
+      <circle cx="50" cy="27" r="15.5" fill="url(#sg)"/>
+      <path d="M34.5 19 C34 4 66 4 65.5 19 Z" fill="#ff6a4d"/>
+      <rect x="32" y="16" width="36" height="7" rx="3.5" fill="#ffd166"/>
+      <circle cx="50" cy="1.5" r="6" fill="#fbf0d6"/>
+      <circle cx="44" cy="28" r="2.2" fill="#0b1140"/><circle cx="56" cy="28" r="2.2" fill="#0b1140"/>
+      <circle cx="44.7" cy="27.2" r=".7" fill="#fff"/><circle cx="56.7" cy="27.2" r=".7" fill="#fff"/>
+      <circle cx="39.5" cy="33" r="3" fill="#ff8f7d" opacity=".5"/><circle cx="60.5" cy="33" r="3" fill="#ff8f7d" opacity=".5"/>
+      <path d="M50 31 Q58 32 64 34 Q58 36 50 35 Z" fill="#ff9d3c"/>
+      <path d="M45 38 Q50 41.500 55 38" fill="none" stroke="#0b1140" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="32" y="42" width="36" height="9" rx="4.500" fill="#ff6a4d"/>
+      <path d="M57 48 L67 48 L66 66 Q61.500 69 57.500 66 Z" fill="#ff6a4d"/>
+      <rect x="57.500" y="55" width="9" height="3" fill="#ffd166"/>
+      <circle cx="50" cy="66" r="2.200" fill="#0b1140"/><circle cx="50" cy="75" r="2.200" fill="#0b1140"/>
+      <circle cx="50" cy="94" r="2.200" fill="#0b1140"/><circle cx="50" cy="105" r="2.200" fill="#0b1140"/>
+    </svg>
+  </div>
+</main>
+
+<div class="ground" aria-hidden="true">
+  <svg viewBox="0 0 400 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3d0f7"/><stop offset="1" stop-color="#a9b9ee"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dde6ff"/></linearGradient>
+    </defs>
+    <path d="M0 62 C70 38 150 56 230 46 C310 36 360 54 400 44 L400 120 L0 120 Z" fill="url(#g1)"/>
+    <path d="M0 52 C60 26 130 34 200 36 C270 38 340 18 400 40 L400 120 L0 120 Z" fill="url(#g2)"/>
+  </svg>
+</div>
+
+<script>
+// ===== ТОХИРГОО =====
+var WORKER_URL  = "";            // Cloudflare Worker-ийн хаяг, жишээ: https://urilga.NAME.workers.dev
+var TG_USERNAME = "ddd0319";    // Worker тохируулаагүй үед нөөц арга
+var EMAIL       = "dddarmaa@gmail.com";
+var LOCATION    = "Гачуурт зуслан";
+var TARGET      = new Date(2026, 11, 12, 10, 0, 0);
+// ====================
+document.getElementById("loc").textContent = LOCATION;
+
+var snow = document.getElementById("snow");
+for (var i = 0; i < 24; i++){
+  var f = document.createElement("div");
+  var sz = 3 + Math.random()*4;
+  f.className = "flake";
+  f.style.width = f.style.height = sz + "px";
+  f.style.left = Math.random()*100 + "%";
+  f.style.opacity = .35 + Math.random()*.45;
+  f.style.animationDuration = (9 + Math.random()*10) + "s";
+  f.style.animationDelay = (-Math.random()*18) + "s";
+  snow.appendChild(f);
+}
+function hop(){
+  var m = document.getElementById("snowman");
+  m.classList.remove("hop"); void m.offsetWidth; m.classList.add("hop");
+}
+function pad(n){return n<10?"0"+n:""+n}
+function tick(){
+  var s = Math.floor(Math.max(0, TARGET - new Date())/1000);
+  document.getElementById("d").textContent = Math.floor(s/86400);
+  document.getElementById("h").textContent = pad(Math.floor(s%86400/3600));
+  document.getElementById("m").textContent = pad(Math.floor(s%3600/60));
+  document.getElementById("s").textContent = pad(s%60);
+}
+tick(); setInterval(tick, 1000);
+
+function confetti(){
+  var colors = ["#ff6a4d","#ffd166","#fbf0d6","#7d8bff"];
+  for (var i = 0; i < 70; i++){
+    var c = document.createElement("div");
+    c.className = "conf";
+    c.style.left = (10 + Math.random()*80) + "vw";
+    c.style.background = colors[i % colors.length];
+    c.style.setProperty("--dx", (Math.random()*200 - 100) + "px");
+    c.style.setProperty("--r", (Math.random()*720) + "deg");
+    c.style.animationDuration = (1.6 + Math.random()*1.6) + "s";
+    c.style.animationDelay = (Math.random()*.4) + "s";
+    document.body.appendChild(c);
+    setTimeout(function(el){ return function(){ el.remove(); }; }(c), 3800);
+  }
+}
+
+function send(coming){
+  var msg = document.getElementById("msg");
+  var name = document.getElementById("name").value.trim();
+  if (!name){ msg.textContent = "Эхлээд нэрээ бичнэ үү."; return; }
+  if (EMAIL){
+    var emailBtns = document.querySelectorAll(".btns button");
+    for (var i = 0; i < emailBtns.length; i++) emailBtns[i].disabled = true;
+    msg.textContent = "Илгээж байна...";
+    fetch("https://formsubmit.co/ajax/" + encodeURIComponent(EMAIL), {
+      method: "POST",
+      headers: {"Content-Type":"application/json", "Accept":"application/json"},
+      body: JSON.stringify({
+        name: name,
+        response: coming ? "Ирнэ" : "Ирж чадахгүй",
+        subject: coming
+          ? "Тийм - Шинэ жилийн урилгад ирнэ: " + name
+          : "Үгүй - Шинэ жилийн урилгад ирэхгүй: " + name,
+        "Хариулсан хүн": name,
+        "Хариу": coming ? "Тийм - Ирнэ" : "Үгүй - Ирж чадахгүй",
+        _captcha: "false"
+      })
+    })
+      .then(function(r){
+        if (!r.ok) throw new Error("bad");
+        return r.json();
+      })
+      .then(function(){
+        msg.textContent = coming ? "Баярлалаа, " + name + "! Хариу тань email-р илгээгдлээ." : "Ойлголоо, хариу тань email-р илгээгдлээ.";
+        if (coming){ confetti(); hop(); }
+        for (var j = 0; j < emailBtns.length; j++) emailBtns[j].disabled = false;
+      })
+      .catch(function(){
+        msg.textContent = "Илгээж чадсангүй. Дахин оролдоно уу.";
+        for (var k = 0; k < emailBtns.length; k++) emailBtns[k].disabled = false;
+      });
+    return;
+  }
+  if (WORKER_URL){
+    var btns = document.querySelectorAll(".btns button");
+    for (var i = 0; i < btns.length; i++) btns[i].disabled = true;
+    msg.textContent = "Илгээж байна...";
+    fetch(WORKER_URL, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({name:name, coming:coming})})
+      .then(function(r){
+        if (!r.ok) throw new Error("bad");
+        msg.textContent = coming ? "Баярлалаа, " + name + "! Хариу тань илгээгдлээ." : "Ойлголоо, хариу тань илгээгдлээ.";
+        if (coming){ confetti(); hop(); }
+      })
+      .catch(function(){
+        msg.textContent = "Илгээж чадсангүй. Дахин оролдоно уу.";
+        for (var j = 0; j < btns.length; j++) btns[j].disabled = false;
+      });
+    return;
+  }
+  if (!TG_USERNAME){ msg.textContent = "Telegram хаяг тохируулагдаагүй байна."; return; }
+  var text = coming
+    ? name + ": Шинэ жилийн үдэшлэгт ирнэ! 🎉"
+    : name + ": Шинэ жилийн үдэшлэгт ирж чадахгүй нь.";
+  msg.textContent = "Telegram нээгдэнэ. Мессежийг “Илгээх” товчоор баталгаажуулна уу.";
+  if (coming) { confetti(); hop(); }
+  window.open("https://t.me/" + encodeURIComponent(TG_USERNAME) + "?text=" + encodeURIComponent(text), "_blank");
+}
+document.getElementById("yes").onclick = function(){ send(true); };
+document.getElementById("no").onclick = function(){ send(false); };
+</script>
+</body>
+</html>
